@@ -1,0 +1,25 @@
+# Python & sanal ortam
+.venv/
+__pycache__/
+*.py[cod]
+
+# Node
+frontend/node_modules/
+
+# Büyük yapay zeka / ses modelleri (kurulum betiği ile indirilir)
+models/
+
+# KVKK: Öğrenci veritabanı, fotoğraflar, giriş kareleri ve Excel listeleri kesinlikle git'e girmez
+data/
+*.db
+*.db-shm
+*.db-wal
+*.xlsx
+*.xls
+*.csv
+
+# Araçlar / IDE
+.leankg/
+.vscode/
+.idea/
+*.log

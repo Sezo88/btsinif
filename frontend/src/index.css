@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI Variable", "Segoe UI", Inter, system-ui, sans-serif;
+  --color-ink-950: #07080f;
+  --color-ink-900: #0b0d17;
+  --color-ink-850: #10131f;
+  --color-ink-800: #151927;
+  --color-ink-700: #1e2335;
+  --color-ink-600: #2a3048;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-ink-900);
+  color: #e5e7f0;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+input, textarea, select { user-select: text; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #2a3048; border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.015));
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 1rem;
+}
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fadeUp .35s ease both; }
+
+@keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+.pulse-dot { animation: pulseDot 1.4s ease-in-out infinite; }
+
+/* ---- Kiosk ---- */
+@keyframes nameIn {
+  0% { opacity: 0; transform: translateY(40px) scale(.96); filter: blur(8px); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
+}
+.name-in { animation: nameIn .7s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.float-y { animation: floatY 6s ease-in-out infinite; }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.shimmer-text {
+  background: linear-gradient(90deg, #a5f3fc, #c4b5fd, #f0abfc, #a5f3fc);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+.caret::after { content: "▍"; margin-left: 2px; animation: caret 1s steps(1) infinite; color: #a5f3fc; }

@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+python-multipart
+opencv-python
+numpy
+openpyxl
+pywebview
+onnxruntime-directml
+piper-tts
+vosk
+sounddevice
